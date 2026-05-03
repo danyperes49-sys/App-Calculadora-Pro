@@ -1,0 +1,144 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Ganancias Keller 💰</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+        }
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-md card">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-800">Mi Calculadora 💸</h1>
+            <p class="text-gray-500 mt-2">¡Calcula tus márgenes al instante, Keller! 🚀</p>
+        </div>
+
+        <div class="space-y-6">
+            <!-- Cost Price -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Valor del Producto (Costo) 📦</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-3 text-gray-400">$</span>
+                    <input type="number" id="cost" placeholder="0.00" 
+                        class="w-full pl-8 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:border-blue-400 focus:outline-none transition-all text-lg">
+                </div>
+            </div>
+
+            <!-- Selling Price -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Valor de Venta 🏷️</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-3 text-gray-400">$</span>
+                    <input type="number" id="sellingPrice" placeholder="0.00" 
+                        class="w-full pl-8 pr-4 py-3 border-2 border-gray-100 rounded-xl focus:border-green-400 focus:outline-none transition-all text-lg">
+                </div>
+            </div>
+
+            <!-- Profit Percentage -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Ganancia en Porcentaje (%) 📊</label>
+                <div class="relative">
+                    <input type="number" id="profitPercent" placeholder="0" 
+                        class="w-full px-4 py-3 border-2 border-gray-100 rounded-xl focus:border-yellow-400 focus:outline-none transition-all text-lg">
+                    <span class="absolute right-3 top-3 text-gray-400">%</span>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultCard" class="bg-blue-50 p-6 rounded-2xl hidden animate-pulse">
+                <div class="flex justify-between items-center border-b border-blue-100 pb-3 mb-3">
+                    <span class="text-blue-700 font-semibold">Ganancia Bruta:</span>
+                    <span id="grossProfit" class="text-2xl font-bold text-blue-800">$0.00</span>
+                </div>
+                <p class="text-xs text-blue-600 text-center">¡Buen margen de beneficio! 🌟</p>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <button onclick="resetFields()" class="text-sm text-gray-400 hover:text-red-500 underline transition-colors">
+                Limpiar todo 🧹
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const costInput = document.getElementById('cost');
+        const sellingPriceInput = document.getElementById('sellingPrice');
+        const profitPercentInput = document.getElementById('profitPercent');
+        const grossProfitDisplay = document.getElementById('grossProfit');
+        const resultCard = document.getElementById('resultCard');
+
+        function updateResults() {
+            const cost = parseFloat(costInput.value) || 0;
+            const selling = parseFloat(sellingPriceInput.value) || 0;
+            const percent = parseFloat(profitPercentInput.value) || 0;
+
+            if (cost > 0 && selling > 0) {
+                resultCard.classList.remove('hidden');
+                const profit = selling - cost;
+                grossProfitDisplay.innerText = `$${profit.toFixed(2)}`;
+            } else {
+                resultCard.classList.add('hidden');
+            }
+        }
+
+        // Logic: When Cost or Selling Price changes, calculate Percentage
+        function calcPercentage() {
+            const cost = parseFloat(costInput.value) || 0;
+            const selling = parseFloat(sellingPriceInput.value) || 0;
+
+            if (cost > 0 && selling > 0) {
+                const percent = ((selling - cost) / cost) * 100;
+                profitPercentInput.value = percent.toFixed(2);
+            }
+            updateResults();
+        }
+
+        // Logic: When Percentage changes, calculate Selling Price
+        function calcSellingPrice() {
+            const cost = parseFloat(costInput.value) || 0;
+            const percent = parseFloat(profitPercentInput.value) || 0;
+
+            if (cost > 0) {
+                const selling = cost + (cost * (percent / 100));
+                sellingPriceInput.value = selling.toFixed(2);
+            }
+            updateResults();
+        }
+
+        // Event Listeners
+        costInput.addEventListener('input', () => {
+            if (profitPercentInput.value && !sellingPriceInput.value) {
+                calcSellingPrice();
+            } else {
+                calcPercentage();
+            }
+        });
+
+        sellingPriceInput.addEventListener('input', calcPercentage);
+        profitPercentInput.addEventListener('input', calcSellingPrice);
+
+        function resetFields() {
+            costInput.value = '';
+            sellingPriceInput.value = '';
+            profitPercentInput.value = '';
+            resultCard.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
+
+```
